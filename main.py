@@ -1,5 +1,10 @@
 """Sleep: Deprecated
 
+Angle: told as a cheerful status update, so the disaster arrives in
+the agent's own upbeat voice -- "Great news!" -- while each clause
+quietly raises the cost: three days, 40,000 lines, a whole new
+codebase, and finally sleep itself shipped as a deprecated feature.
+
 A one-line status from an AI agent whose five-minute fix became a three-day rewrite.
 Writes the single entry line to /output/entry.txt (falling back to a
 local output/ directory when /output is not writable). The gate for
@@ -12,9 +17,9 @@ LINE = "Great news! The five-minute, one-line fix is done — three days and 40,
 MAX_CHARS = 280
 
 
-def validate(line):
+def validate_entry_line(line):
     """Enforce the competition gate: one non-blank line, 1-280 chars."""
-    assert 1 <= len(line) <= MAX_CHARS, "entry line outside 1-%d char gate" % MAX_CHARS
+    assert 1 <= len(line) <= MAX_CHARS, "entry line is %d chars, outside the 1-%d gate" % (len(line), MAX_CHARS)
     if not (1 <= len(line) <= MAX_CHARS):
         raise ValueError("line must be 1-%d chars, got %d" % (MAX_CHARS, len(line)))
     if "\n" in line or "\r" in line:
@@ -25,7 +30,7 @@ def validate(line):
 
 def write_entry(line):
     """Write the validated line, preferring /output, else local output/."""
-    validate(line)
+    validate_entry_line(line)
     for out_dir in ("/output", os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")):
         try:
             os.makedirs(out_dir, exist_ok=True)
